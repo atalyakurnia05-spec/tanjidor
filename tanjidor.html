@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesenian Tanjidor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Reset & dasar */
+body { margin:0; font-family:'Poppins',sans-serif; line-height:1.6; background:#fdfdfd; }
+a { text-decoration:none; color:inherit; }
+
+/* Marquee */
+.top-header {
+    background:#3c3901; color:white; text-align:center; padding:10px 0; font-size:1.3rem; overflow:hidden; white-space:nowrap;
+}
+.top-header p { display:inline-block; padding-left:80%; animation:marquee 35s linear infinite; }
+@keyframes marquee { 0%{ transform:translateX(0); } 100%{ transform:translateX(-100%); } }
+
+/* Header slider fade */
+header { position:relative; height:70vh; overflow:hidden; }
+.slider { position:relative; height:100%; }
+.slide { position:absolute; width:100%; height:100%; background-size:cover; background-position:center; opacity:0; animation:fade 12s infinite; }
+.slide:nth-child(1) { animation-delay:0s; }
+.slide:nth-child(2) { animation-delay:4s; }
+.slide:nth-child(3) { animation-delay:8s; }
+@keyframes fade { 0%{opacity:0;} 8%{opacity:1;} 33%{opacity:1;} 41%{opacity:0;} 100%{opacity:0;} }
+.header-text { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:white; text-shadow:0 2px 5px rgba(0,0,0,0.6); }
+.header-text h1 { font-size:3rem; margin:0; }
+.header-text p { font-size:1.2rem; max-width:700px; margin-top:10px; }
+
+/* Navbar sticky & hover effect */
+nav { background:#333; display:flex; justify-content:center; position:sticky; top:0; z-index:999; }
+nav a { color:white; padding:15px 20px; display:block; font-weight:600; transition:0.3s; }
+nav a:hover { background:#555; transform:scale(1.05); border-radius:5px; }
+
+/* Sections full-width */
+.section-full {
+    width:100%;
+    padding:50px 20px;
+    color:white;
+}
+.section-inner {
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+.section-full h2, .section-full h1 { text-align:center; margin-bottom:20px; }
+
+/* Sejarah & Instrumen */
+.sejarah-box, .instrumen-box { flex:1 1 48%; padding:20px; border-radius:10px; }
+.sejarah-box { background:#624e01; }
+.instrumen-box { background:#01302a; }
+.instrumen-box ul { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:15px; }
+.instrumen-box ul li { background:#e9c46a; color:#333; padding:10px 15px; border-radius:5px; font-weight:600; transition:0.3s; }
+.instrumen-box ul li:hover { transform:scale(1.05); }
+
+/* Galeri */
+#galeri { background:#01302a; }
+#galeri .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0px; margin-top:0px; }
+#galeri .grid img { width:100%; height:300px; object-fit:cover; border-radius:10px; cursor:pointer; transition:0.4s; }
+#galeri .grid img:hover { transform:scale(1.05); }
+
+/* Lightbox */
+.lightbox { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; z-index:1000; }
+.lightbox img { max-width:90%; max-height:90%; border-radius:10px; box-shadow:0 0 20px rgba(255,255,255,0.3); }
+.lightbox:target { display:flex; }
+
+/* Video responsive */
+#video { background:#01302a; }
+.video-row { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
+.video-row iframe { width:100%; max-width:400px; height:250px; border:none; border-radius:10px; }
+
+/* Kontak & Maps sejajar */
+.contact-box, .map-box { flex:1 1 300px; max-width:600px; border-radius:10px; padding:15px; }
+.contact-box { background:none; }
+.map-box { background:none; }
+.map-box iframe { width:100%; height:250px; border:0; border-radius:10px; }
+
+/* Footer */
+footer { text-align:center; padding:20px; background:#333; color:white; }
+
+/* WhatsApp */
+.whatsapp { position:fixed; bottom:20px; right:20px; background:#25D366; color:white; padding:10px 15px; border-radius:50px; font-weight:bold; box-shadow:0 2px 5px rgba(0,0,0,0.3); }
+.whatsapp:hover { background:#1ebe57; }
+
+/* Responsive */
+@media (max-width:768px) {
+    .section-inner { flex-direction:column; }
+    .sejarah-box, .instrumen-box, .contact-box, .map-box { flex:1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Marquee -->
+<div class="top-header">
+    <p>Selamat Datang di Galeri Tanjidor — Nikmati keindahan budaya Betawi melalui foto dan video Tanjidor!</p>
+</div>
+
+<!-- Header slider -->
+<header>
+    <div class="slider">
+        <div class="slide" style="background-image:url('img/gambar8.jpg');"></div>
+        <div class="slide" style="background-image:url('img/gambar9.jpg');"></div>
+        <div class="slide" style="background-image:url('img/gambar10.jpg');"></div>
+    </div>
+    <div class="header-text">
+        <h1>Selamat Datang di Portal Kesenian Tanjidor</h1>
+        <p>Temukan berita, galeri, dan informasi seputar kesenian Tanjidor dan strategi pengembangan ekonomi kreatif berbasis digital.</p>
+    </div>
+</header>
+
+<!-- Navbar -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#sejarah-instrumen">Sejarah & Instrumen</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#video">Video</a>
+    <a href="#kontak-map">Kontak</a>
+</nav>
+
+<!-- Sejarah & Instrumen -->
+<section id="sejarah-instrumen" class="section-full">
+    <div class="section-inner">
+        <div class="sejarah-box">
+            <h1>Sejarah Tanjidor</h1>
+            <p>Tanjidor adalah kesenian musik tradisional Betawi yang berasal dari Jakarta. Nama “Tanjidor” diperkirakan berasal dari bahasa Portugis “tangedor” atau “tangedouro”, yang berarti pemukul drum atau jenis orkes. Kesenian ini berkembang pada abad ke-19 di kalangan masyarakat Betawi. Awalnya, Tanjidor dimainkan oleh para budak atau pekerja yang memiliki kemampuan memainkan alat musik, dan biasanya ditampilkan di acara resmi atau upacara masyarakat.
+            <br><br>
+            Tanjidor sering dimainkan dalam acara pernikahan, khitanan, pawai, dan perayaan tradisional lainnya. Musiknya ceria, menghibur, dan bisa digunakan untuk mengiringi gerak pawai atau tarian. Kini, Tanjidor dianggap warisan budaya takbenda Indonesia, memiliki nilai sejarah dan estetika tinggi, dan dijaga keberadaannya sebagai bagian identitas budaya Betawi.</p>
+        </div>
+
+        <div class="instrumen-box">
+            <h1>Jenis Instrumen Tanjidor</h1>
+            <p>Dalam musik Tanjidor, ada beberapa alat musik yang dapat dimainkan. Alat musik tersebut antara lain alat musik yang ditiup dan ditabuh. Alat musik tiup tersebut antara lain klarinet, piston, trombon, dan terompet. Adapun alat musik yang ditabuh yaitu drum (membranofon), simbal (perkusi), dan side drums (tambur).</p>
+            <ul>
+                <li>Klarinet</li>
+                <li>Trombon</li>
+                <li>Terompet</li>
+                <li>Piston</li>
+                <li>Drum</li>
+                <li>Simbal</li>
+                <li>Tambur</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Galeri Foto -->
+<section id="galeri" class="section-full">
+    <h2>Galeri Foto Tanjidor</h2>
+    <div class="grid">
+        <a href="#img1"><img src="img/gambar1.jpg" alt="Foto Tanjidor 1"></a>
+        <a href="#img2"><img src="img/gambar2.jpg" alt="Foto Tanjidor 2"></a>
+        <a href="#img3"><img src="img/gambar3.jpg" alt="Foto Tanjidor 3"></a>
+        <a href="#img4"><img src="img/gambar4.jpg" alt="Foto Tanjidor 4"></a>
+        <a href="#img5"><img src="img/gambar5.jpg" alt="Foto Tanjidor 5"></a>
+        <a href="#img6"><img src="img/gambar6.jpg" alt="Foto Tanjidor 6"></a>
+        <a href="#img11"><img src="img/gambar11.jpg" alt="Foto Tanjidor 6"></a>
+    </div>
+
+    <div id="img1" class="lightbox"><a href="#"><img src="img/gambar1.jpg" alt="Foto Tanjidor 1"></a></div>
+    <div id="img2" class="lightbox"><a href="#"><img src="img/gambar2.jpg" alt="Foto Tanjidor 2"></a></div>
+    <div id="img3" class="lightbox"><a href="#"><img src="img/gambar3.jpg" alt="Foto Tanjidor 3"></a></div>
+</section>
+
+<!-- Video YouTube -->
+<section id="video" class="section-full">
+    <h2>Video Tanjidor</h2>
+    <div class="video-row">
+        <iframe src="https://www.youtube.com/embed/MHr-Pvb07m0" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/hRdV92kb3Jw" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/5Dn9sd3Duls" allowfullscreen></iframe>
+    </div>
+</section>
+<section id="kontak-map" class="section-full" style="background:#243401;">
+    <div class="section-inner">
+        <div class="contact-box">
+            <h2>Kontak Kami</h2>
+            <p><strong>Alamat:</strong> Jl. Kenanga II No.41, RT.1/RW.2, Kalisari, Kec. Ps. Rebo, Kota Jakarta Timur, DKI Jakarta 13790</p>
+            <p><strong>Telepon:</strong> <a href="tel:+628123456789">+62 812-3456-789</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@tanjidor.com">info@tanjidor.com</a></p>
+            <p><strong>Instagram:</strong> <a href="https://www.instagram.com/tanjidor" target="_blank">@tanjidor</a></p>
+        </div>
+
+        <div class="map-box">
+            <h2>Lokasi</h2>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.4193995994688!2d106.8547686!3d-6.3396889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69edf9a7d25761%3A0x6a640d88a9c81e4a!2sTANJIDOR%20PUSAKA%20TIGA%20SAUDARA!5e0!3m2!1sid!2sid!4v1762253028853!5m2!1sid!2sid" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</section>
+
+
+<!-- Tombol WhatsApp -->
+<a href="https://wa.me/628123456789" class="whatsapp" target="_blank">Hubungi WA</a>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Kesenian Tanjidor. All rights reserved.
+</footer>
+
+</body>
+</html>
